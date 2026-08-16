@@ -1,0 +1,35 @@
+name: Build WebAssembly
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out repository
+      uses: actions/checkout@v4
+
+    - name: Setup Emscripten toolchain
+      uses: mymindstorm/setup-emsdk@v14
+      with:
+        version: '3.1.61'
+
+    - name: Verify Emscripten installation
+      run: emcc -v
+
+    - name: Compile C to WebAssembly
+      run: |
+        emcc analyzer.c -O3 -s WASM=1 -s EXPORTED_FUNCTIONS="['_mockWasmAnalyze', '_malloc', '_free']" -s EXPORTED_RUNTIME_METHODS="['ccall', 'cwrap']" -o analyzer.js
+
+    - name: Upload Build Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: wasm-build-output
+        path: |
+          analyzer.js
+          analyzer.wasm
+          index.html
