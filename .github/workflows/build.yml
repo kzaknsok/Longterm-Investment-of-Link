@@ -23,8 +23,8 @@ jobs:
 
     - name: Compile C to WebAssembly
       run: |
-        emcc analyzer.c -O3 -s WASM=1 -s EXPORTED_FUNCTIONS="['_mockWasmAnalyze', '_malloc', '_free']" -s EXPORTED_RUNTIME_METHODS="['ccall', 'cwrap']" -o analyzer.js
-
+        emcc analyzer.c -O3 -s WASM=1 -s EXPORTED_FUNCTIONS="['_analyze', '_malloc', '_free']" -s EXPORTED_RUNTIME_METHODS="['ccall', 'cwrap']" -o analyzer.js
+        
     - name: Upload Build Artifacts
       uses: actions/upload-artifact@v4
       with:
